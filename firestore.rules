@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Sadece bu iki e-posta adresi uygulamaya erişebilir.
+    function izinli() {
+      return request.auth != null
+        && request.auth.token.email in ['BIRINCI@ORNEK.COM', 'IKINCI@ORNEK.COM'];
+    }
+    match /{belge=**} {
+      allow read, write: if izinli();
+    }
+  }
+}
